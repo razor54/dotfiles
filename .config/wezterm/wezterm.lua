@@ -1,20 +1,27 @@
 local wezterm = require("wezterm")
 
--- Rosé Pine Moon Custom Theme
-local rosePineCustom = wezterm.get_builtin_color_schemes()["Rosé Pine Moon"]
-rosePineCustom.split = "#000000"
-rosePineCustom.tab_bar = rosePineCustom.tab_bar or {}
-rosePineCustom.tab_bar.background = "#000000"
-rosePineCustom.background = "#000000"
-rosePineCustom.tab_bar.inactive_tab = rosePineCustom.tab_bar.inactive_tab or {}
-rosePineCustom.tab_bar.inactive_tab.bg_color = "#000000"
-rosePineCustom.tab_bar.inactive_tab.fg_color = rosePineCustom.brights[8]
-rosePineCustom.tab_bar.active_tab = rosePineCustom.tab_bar.active_tab or {}
-rosePineCustom.tab_bar.active_tab.bg_color = rosePineCustom.background
-rosePineCustom.tab_bar.active_tab.fg_color = "#f6c177"
-rosePineCustom.tab_bar.active_tab.intensity = "Bold"
-rosePineCustom.tab_bar.new_tab = rosePineCustom.tab_bar.new_tab or {}
-rosePineCustom.tab_bar.new_tab.bg_color = "#000000"
+-- Rosé Pine Moon Custom Theme (fully custom — no built-in dependency)
+local rosePineCustom = {
+  foreground = "#e0def4",
+  background = "#000000",
+  cursor_bg = "#e0def4",
+  cursor_border = "#e0def4",
+  cursor_fg = "#232136",
+  selection_bg = "#44415a",
+  selection_fg = "#e0def4",
+  scrollbar_thumb = "#393552",
+  split = "#000000",
+  ansi = { "#232136", "#eb6f92", "#3e8fb0", "#f6c177", "#c4a7e7", "#ea9a97", "#9ccfd8", "#e0def4" },
+  brights = { "#6e6a86", "#eb6f92", "#3e8fb0", "#f6c177", "#c4a7e7", "#ea9a97", "#9ccfd8", "#e0def4" },
+  tab_bar = {
+    background = "#000000",
+    active_tab = { bg_color = "#000000", fg_color = "#f6c177", intensity = "Bold" },
+    inactive_tab = { bg_color = "#000000", fg_color = "#6e6a86" },
+    inactive_tab_hover = { bg_color = "#2a273f", fg_color = "#908caa" },
+    new_tab = { bg_color = "#000000", fg_color = "#6e6a86" },
+    new_tab_hover = { bg_color = "#2a273f", fg_color = "#e0def4" },
+  },
+}
 
 local config = {
   -- Normalize pasted line endings to LF (fixes blank lines when pasting
