@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "0.74.0",
+  "lastChangelogVersion": "0.75.3",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "high",
@@ -15,7 +15,12 @@
     "git:git@github.com:elpapi42/pi-codex-usage",
     "git:git@github.com:elpapi42/pi-codemapper.git",
     "git:github.com/elpapi42/pi-minimal-subagent",
-    "npm:pi-observational-memory"
+    "npm:pi-observational-memory",
+    "npm:pi-web-providers",
+    "npm:@tmustier/pi-files-widget",
+    "npm:pi-tool-display",
+    "npm:@tmustier/pi-usage-extension",
+    "npm:@blackbelt-technology/pi-agent-dashboard@0.5.3"
   ],
   "quietStartup": true,
   "pi-minimal-subagent": {
