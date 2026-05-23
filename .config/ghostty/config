@@ -30,8 +30,8 @@ font-thicken-strength = 180
 # window-padding-x = 10
 # window-padding-y = 10
 
-# Catppuccin Macchiato with OLED black background
-theme = Catppuccin Macchiato
+# Rosé Pine Moon with OLED black background
+theme = Rosé Pine Moon
 background = #000000
 
 # macOS settings

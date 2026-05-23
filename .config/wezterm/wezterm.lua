@@ -1,20 +1,20 @@
 local wezterm = require("wezterm")
 
--- Catppuccin Custom Theme
-local catppuccinCustom = wezterm.get_builtin_color_schemes()["Catppuccin Macchiato"]
-catppuccinCustom.split = "#000000"
-catppuccinCustom.tab_bar = catppuccinCustom.tab_bar or {}
-catppuccinCustom.tab_bar.background = "#000000"
-catppuccinCustom.background = "#000000"
-catppuccinCustom.tab_bar.inactive_tab = catppuccinCustom.tab_bar.inactive_tab or {}
-catppuccinCustom.tab_bar.inactive_tab.bg_color = "#000000"
-catppuccinCustom.tab_bar.inactive_tab.fg_color = catppuccinCustom.brights[8]
-catppuccinCustom.tab_bar.active_tab = catppuccinCustom.tab_bar.active_tab or {}
-catppuccinCustom.tab_bar.active_tab.bg_color = catppuccinCustom.background
-catppuccinCustom.tab_bar.active_tab.fg_color = catppuccinCustom.ansi[6]
-catppuccinCustom.tab_bar.active_tab.intensity = "Bold"
-catppuccinCustom.tab_bar.new_tab = catppuccinCustom.tab_bar.new_tab or {}
-catppuccinCustom.tab_bar.new_tab.bg_color = "#000000"
+-- Rosé Pine Moon Custom Theme
+local rosePineCustom = wezterm.get_builtin_color_schemes()["Rosé Pine Moon"]
+rosePineCustom.split = "#000000"
+rosePineCustom.tab_bar = rosePineCustom.tab_bar or {}
+rosePineCustom.tab_bar.background = "#000000"
+rosePineCustom.background = "#000000"
+rosePineCustom.tab_bar.inactive_tab = rosePineCustom.tab_bar.inactive_tab or {}
+rosePineCustom.tab_bar.inactive_tab.bg_color = "#000000"
+rosePineCustom.tab_bar.inactive_tab.fg_color = rosePineCustom.brights[8]
+rosePineCustom.tab_bar.active_tab = rosePineCustom.tab_bar.active_tab or {}
+rosePineCustom.tab_bar.active_tab.bg_color = rosePineCustom.background
+rosePineCustom.tab_bar.active_tab.fg_color = "#f6c177"
+rosePineCustom.tab_bar.active_tab.intensity = "Bold"
+rosePineCustom.tab_bar.new_tab = rosePineCustom.tab_bar.new_tab or {}
+rosePineCustom.tab_bar.new_tab.bg_color = "#000000"
 
 local config = {
   -- Normalize pasted line endings to LF (fixes blank lines when pasting
@@ -150,9 +150,9 @@ local config = {
     },
   },
   color_schemes = {
-    ["Catppuccin Custom"] = catppuccinCustom,
+    ["Rosé Pine Custom"] = rosePineCustom,
   },
-  color_scheme = "Catppuccin Custom",
+  color_scheme = "Rosé Pine Custom",
   harfbuzz_features = { "zero", "ss04", "cv16", "cv14" },
 }
 
