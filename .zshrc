@@ -100,7 +100,29 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 # --- Oh My Posh prompt ---
-eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/theme.omp.json")"
+_omp_config="$HOME/.config/oh-my-posh/theme.omp.json"
+_omp_cache_dir="${POSH_CACHE_PATH:-$HOME/.cache/oh-my-posh}"
+eval "$(oh-my-posh init zsh --config "$_omp_config")"
+
+# Self-heal if Oh My Posh prunes this shell's session cache (e.g. after 7-day TTL
+# or `oh-my-posh cache clear`), preventing silent fallback to the built-in default theme.
+if (( $+functions[_omp_get_prompt] )); then
+  functions[_omp_orig_get_prompt]=$functions[_omp_get_prompt]
+  function _omp_get_prompt() {
+    if [[ -z "$POSH_SESSION_ID" || ! -f "$_omp_cache_dir/zsh.${POSH_SESSION_ID}.omp.cache" ]]; then
+      local _omp_init_out _omp_export_sid
+      _omp_init_out=$($_omp_executable init zsh --config "$_omp_config")
+      _omp_export_sid="${_omp_init_out%%;*}"
+      if [[ "$_omp_export_sid" == export\ POSH_SESSION_ID=* ]]; then
+        eval "$_omp_export_sid"
+        if (( ${@[(Ie)--eval]} )); then
+          print -r -- "$_omp_export_sid"
+        fi
+      fi
+    fi
+    _omp_orig_get_prompt "$@"
+  }
+fi
 
 # --- FZF configuration ---
 export FZF_DEFAULT_OPTS="--height 100% --layout reverse --preview-window=wrap"
@@ -156,7 +178,7 @@ bindkey "^@" fzf-file-widget
 alias j!=jbang
 export PATH="$HOME/.jbang/bin:$PATH"
 
-alias claude-mem='bun "/Users/andregaudencio/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
+alias claude-mem='bun "$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
 
 # only for when we have 2 instances of claude, to avoid conflicts with the config dir
 alias claude-2="CLAUDE_CONFIG_DIR=~/.claude-2 command claude"
@@ -181,8 +203,14 @@ export NVM_DIR="$HOME/.nvm"
 
 # Make node/npm/npx available immediately by adding default version to PATH
 # Resolves the latest installed version (handles alias "node" = latest)
-NVM_DEFAULT_PATH="$(ls -d "$NVM_DIR/versions/node/"v* 2>/dev/null | sort -V | tail -1)/bin"
-[ -d "$NVM_DEFAULT_PATH" ] && export PATH="$NVM_DEFAULT_PATH:$PATH"
+if [[ -d "$NVM_DIR/versions/node" ]]; then
+  _nvm_versions=("$NVM_DIR/versions/node/"v*(N))
+  if (( ${#_nvm_versions} )); then
+    NVM_DEFAULT_PATH="$(printf '%s\n' "${_nvm_versions[@]}" | sort -V | tail -1)/bin"
+    [ -d "$NVM_DEFAULT_PATH" ] && export PATH="$NVM_DEFAULT_PATH:$PATH"
+  fi
+  unset _nvm_versions
+fi
 
 # Only source nvm.sh when `nvm` command is actually called
 _lazy_load_nvm() {
@@ -201,4 +229,18 @@ _lazy_load_nvmrc() {
   fi
 }
 add-zsh-hook chpwd _lazy_load_nvmrc
+
+
+# bun global packages
+export PATH="$HOME/.bun/bin:$PATH"
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# OpenClaw Completion
+[ -f "$HOME/.openclaw/completions/openclaw.zsh" ] && source "$HOME/.openclaw/completions/openclaw.zsh"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:$HOME/.lmstudio/bin"
+# End of LM Studio CLI section
 

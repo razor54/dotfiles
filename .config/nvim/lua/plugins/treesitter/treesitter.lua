@@ -244,7 +244,6 @@ return {
       "typescript",
       "json",
       "yaml",
-      "latex",
       "c_sharp",
     },
     auto_install = true,
@@ -257,7 +256,7 @@ return {
       enable = true,
       disable = { "yaml" },
     },
-    ignore_install = {},
+    ignore_install = { "latex" },
 
     textobjects = {
       swap = {

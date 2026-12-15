@@ -10,6 +10,23 @@ nvim_create("TextYankPost", {
   desc = "highlights yank",
 })
 
+-- Clear search highlight when leaving command line or when text changes
+nvim_create("CmdlineLeave", {
+  callback = function()
+    vim.cmd("nohlsearch")
+  end,
+  desc = "clear search highlight on cmdline leave",
+})
+
+nvim_create("CursorMoved", {
+  callback = function()
+    if vim.v.hlsearch == 1 and vim.fn.searchcount().total == 0 then
+      vim.cmd("nohlsearch")
+    end
+  end,
+  desc = "clear search highlight when no matches remain",
+})
+
 nvim_create("User", {
   pattern = "GitConflictDetected",
   callback = function()
